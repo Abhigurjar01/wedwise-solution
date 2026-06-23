@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – WedWise Solution</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>"/>
+</head>
+<body>
+
+<div class="auth-page">
+  <!-- Left Visual Panel -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <span class="auth-visual-emoji">💒</span>
+      <h2>Welcome Back to WedWise</h2>
+      <p>Your dream wedding planning journey continues here. Log in to manage your bookings and discover new vendors.</p>
+      <div class="auth-visual-features">
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">📋</div>
+          <span>Manage all your bookings in one place</span>
+        </div>
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">🔔</div>
+          <span>Get booking confirmations instantly</span>
+        </div>
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">💰</div>
+          <span>Track your wedding budget easily</span>
+        </div>
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">⭐</div>
+          <span>Save your favourite vendors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Form Panel -->
+  <div class="auth-form-side">
+    <div class="auth-form-box">
+      <a href="index.html" class="nav-logo" style="text-decoration:none;margin-bottom:32px;display:flex">
+        <div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>
+        WedWise
+      </a>
+      <h1 class="auth-form-title">Sign In</h1>
+      <p class="auth-form-sub">Welcome back! Please enter your details.</p>
+
+      <div id="alertBox"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" class="form-control" id="email" placeholder="you@example.com" autocomplete="email"/>
+          <div class="form-error" id="emailError">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-toggle-wrap">
+            <input type="password" class="form-control" id="password" placeholder="Enter your password" autocomplete="current-password"/>
+            <button type="button" class="pass-toggle" id="passToggle" aria-label="Toggle password">👁️</button>
+          </div>
+          <div class="form-error" id="passwordError">Password must be at least 6 characters.</div>
+        </div>
+
+        <div style="text-align:right;margin-bottom:24px">
+          <a href="#" style="font-size:0.85rem;color:var(--wine);font-weight:500" id="forgotLink">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="loginBtn">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Create one free</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

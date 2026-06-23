@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Dashboard – WedWise Solution</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vendors.html">Vendors</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="calculator.html">Budget</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <div class="nav-user" style="display:none">
+        <div class="nav-avatar" id="navAvatar">U</div>
+        <span class="nav-user-name" id="navUserName"></span>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="vendors.html">Vendors</a><a href="gallery.html">Gallery</a>
+  <a href="calculator.html">Budget</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a>
+  <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="dashboard-page">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div class="dashboard-welcome">
+        <h1 id="welcomeMsg">Welcome back! 👋</h1>
+        <p id="welcomeSub">Here's an overview of your wedding bookings.</p>
+      </div>
+      <a href="vendors.html" class="btn btn-primary">+ Browse Vendors</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="dashboard-stats" id="dashboardStats">
+      <div class="stat-card">
+        <div class="stat-icon rose">📋</div>
+        <div>
+          <div class="stat-num" id="statTotal">—</div>
+          <div class="stat-label">Total Bookings</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div>
+          <div class="stat-num" id="statConfirmed">—</div>
+          <div class="stat-label">Confirmed</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon gold">📅</div>
+        <div>
+          <div class="stat-num" id="statUpcoming">—</div>
+          <div class="stat-label">Upcoming</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">❌</div>
+        <div>
+          <div class="stat-num" id="statCancelled">—</div>
+          <div class="stat-label">Cancelled</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Bookings -->
+    <div>
+      <h2 class="section-heading">My Bookings</h2>
+      <div id="bookingsContainer">
+        <div style="text-align:center;padding:60px;color:var(--muted)">
+          <div style="font-size:40px;margin-bottom:12px">⏳</div>
+          <p>Loading your bookings...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Bookings -->
+    <div style="margin-top:48px;display:none" id="upcomingSection">
+      <h2 class="section-heading">⏰ Upcoming Events</h2>
+      <div id="upcomingContainer"></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo" style="color:white"><div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise</div><p>India's trusted wedding planning platform.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="vendors.html">Vendors</a><a href="calculator.html">Budget</a></div>
+      <div class="footer-col"><h4>Account</h4><a href="dashboard.html">My Bookings</a><a href="#" onclick="logout()">Logout</a></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span>📞</span><span>+91 98765 43210</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 WedWise Solution.</span></div>
+  </div>
+</footer>
+
+<!-- Cancel Modal — markup matches what dashboard.js's initCancelModal() expects (.modal-overlay/.modal-box classes, cancelModalDismiss/cancelModalConfirm ids) so the cancel flow and open/close animations work correctly -->
+<div id="cancelModal" class="modal-overlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <span class="modal-icon" aria-hidden="true">⚠️</span>
+    <h3 class="modal-title" id="cancelModalTitle">Cancel Booking?</h3>
+    <p class="modal-body">Are you sure you want to cancel this booking? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="cancelModalDismiss">Keep Booking</button>
+      <button class="btn btn-danger" id="cancelModalConfirm">Yes, Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

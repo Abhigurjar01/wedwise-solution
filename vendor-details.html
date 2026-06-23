@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vendor Details – WedWise Solution</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vendors.html" class="active">Vendors</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="calculator.html">Budget</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <div class="nav-user" style="display:none">
+        <div class="nav-avatar" id="navAvatar">U</div>
+        <span class="nav-user-name" id="navUserName"></span>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="vendors.html">Vendors</a><a href="gallery.html">Gallery</a>
+  <a href="calculator.html">Budget</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a>
+  <a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+</div>
+
+<div class="vendor-detail-page">
+  <div class="container">
+
+    <a href="vendors.html" class="back-link">← Back to Vendors</a>
+
+    <!-- Vendor Hero -->
+    <div class="vendor-detail-hero" id="vendorDetailHero">
+      <div class="vendor-detail-left" id="vendorDetailLeft">
+        <!-- Gallery injected by JS -->
+      </div>
+      <span id="book" aria-hidden="true"></span>
+      <div id="bookingCard">
+        <!-- Booking card injected by JS -->
+      </div>
+    </div>
+
+    <!-- Vendor Info Sections -->
+    <div id="vendorInfoSections">
+      <!-- Injected by JS -->
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo" style="color:white"><div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise</div><p>India's trusted wedding platform.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="vendors.html">Vendors</a><a href="gallery.html">Gallery</a></div>
+      <div class="footer-col"><h4>Categories</h4><a href="vendors.html?cat=Venues">Venues</a><a href="vendors.html?cat=Photographers">Photographers</a></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span>📞</span><span>+91 98765 43210</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 WedWise Solution.</span></div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script>
+const galleryEmojis = {
+  'Venues':        ['🏛️','🌿','✨','🕯️','🌸'],
+  'Photographers': ['📸','🎞️','🌟','💒','👰','🤍'],
+  'Caterers':      ['🍽️','🥘','🍰','🥂','🍛','🍷'],
+  'Decorators':    ['🌹','🌸','🕯️','✨','🎀','💐'],
+  'Makeup Artists':['💄','💋','👰','✨','💅','🌟'],
+  'Hotels':        ['🏨','🌟','🛎️','🥂','🌸'],
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNav();
+  initAuthListener();
+
+  const params = new URLSearchParams(location.search);
+  const vendorId = params.get('id');
+
+  if (!vendorId) {
+    window.location.href = 'vendors.html';
+    return;
+  }
+
+  const vendor = VENDORS.find(v => v.id === vendorId);
+  if (!vendor) {
+    window.location.href = 'vendors.html';
+    return;
+  }
+
+  document.title = `${vendor.name} – WedWise`;
+  renderVendorDetail(vendor);
+});
+
+function renderVendorDetail(vendor) {
+  const emojis = galleryEmojis[vendor.category] || ['💍','🌸','✨','🥂','🌹'];
+
+  // Build a gallery image set matching the REAL asset filenames on disk.
+  // Two naming patterns are in use:
+  //   • Venues / Hotels:  v001.jpg, v001-2.jpg, v001-3.jpg, v001-4.jpg, v001-5.jpg
+  //     (cover has NO numeric suffix, 5 images total)
+  //   • Photographers / Caterers / Decorators / Makeup Artists:
+  //     v002-1.jpg, v002-2.jpg, v002-3.jpg, v002-4.jpg, v002-5.jpg, v002-6.jpg
+  //     (cover DOES have a "-1" suffix, 6 images total)
+  // vendor.image already points at the correct cover file for either
+  // pattern (set in firebase-config.js), so we only need to derive the
+  // remaining thumbnail filenames from it. If a real photo isn't present
+  // yet, renderMediaBox() falls back to the matching emoji automatically
+  // — layout never breaks.
+  const baseId = vendor.id;
+  // Derive the category folder from vendor.image (e.g.
+  // "assets/images/venues/v001.png" -> "assets/images/venues")
+  const folder = vendor.image
+    ? vendor.image.substring(0, vendor.image.lastIndexOf('/'))
+    : 'assets/images/vendors';
+
+  // Caterers (v003, v009) and Decorators (v004) use .jpg; all others use .png
+  const jpgCategories = ['Caterers', 'Decorators'];
+  const ext = jpgCategories.includes(vendor.category) ? 'jpg' : 'png';
+
+  const images = emojis.map((em, i) =>
+    i === 0 && vendor.image
+      ? vendor.image
+      : `${folder}/${baseId}-${i + 1}.${ext}`
+  );
+
+  // Gallery
+  document.getElementById('vendorDetailLeft').innerHTML = `
+    <div class="vendor-gallery-main" id="mainGallery">
+      ${renderMediaBox(images[0], emojis[0], vendor.name, 120)}
+    </div>
+    <div class="vendor-gallery-thumbs">
+      ${emojis.map((em, i) => `
+        <div class="vendor-gallery-thumb ${i === 0 ? 'active' : ''}" 
+             onclick="changeMainImg(this, '${images[i]}', '${em}', ${i})">
+          ${renderMediaBox(images[i], em, `${vendor.name} photo ${i + 1}`, 28)}
+        </div>`).join('')}
+    </div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      ${(vendor.tags || []).map(t => `<span class="badge badge-rose">${t}</span>`).join('')}
+    </div>`;
+
+  // Booking Card
+  document.getElementById('bookingCard').innerHTML = `
+    <div class="vendor-booking-card">
+      <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px">Starting From</div>
+      <div class="vendor-booking-price">${vendor.priceLabel.split(' ')[0]} <span>onwards</span></div>
+      <div style="display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--gold)">
+        <span>★ ${vendor.rating}</span>
+        <span style="color:var(--muted);font-size:0.82rem">(${vendor.reviews} reviews)</span>
+      </div>
+      <div class="vendor-meta-list">
+        <div class="vendor-meta-item">
+          <span class="vendor-meta-label">📍 Location</span>
+          <span class="vendor-meta-value">${vendor.location}</span>
+        </div>
+        <div class="vendor-meta-item">
+          <span class="vendor-meta-label">🏠 Address</span>
+          <span class="vendor-meta-value" style="text-align:right">${vendor.address || `Near City Centre, ${vendor.location}`}</span>
+        </div>
+        <div class="vendor-meta-item">
+          <span class="vendor-meta-label">🕐 Working Hours</span>
+          <span class="vendor-meta-value">${vendor.workingHours || '9:00 AM – 8:00 PM'}</span>
+        </div>
+        <div class="vendor-meta-item">
+          <span class="vendor-meta-label">🏷️ Category</span>
+          <span class="vendor-meta-value">${vendor.category}</span>
+        </div>
+        ${vendor.capacity ? `
+        <div class="vendor-meta-item">
+          <span class="vendor-meta-label">👥 Capacity</span>
+          <span class="vendor-meta-value">Up to ${vendor.capacity}</span>
+        </div>` : ''}
+        <div class="vendor-meta-item">
+          <span class="vendor-meta-label">✅ Status</span>
+          <span class="vendor-meta-value" style="color:#2e7d32">Available</span>
+        </div>
+      </div>
+      <button class="btn btn-primary vendor-book-btn btn-lg"
+              onclick="bookNow('${vendor.id}')">
+        📅 Book Now
+      </button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:10px"
+              onclick="contactVendor()">
+        💬 Contact Vendor
+      </button>
+      <p style="font-size:0.78rem;color:var(--muted);text-align:center;margin-top:14px">
+        🔒 Free cancellation within 48 hours
+      </p>
+    </div>`;
+
+  // Info Sections
+  document.getElementById('vendorInfoSections').innerHTML = `
+    <div class="vendor-info-section">
+      <h3>About ${vendor.name}</h3>
+      <p>${vendor.description}</p>
+    </div>
+
+    <div class="vendor-info-section">
+      <h3>Packages & Pricing</h3>
+      <div class="vendor-packages">
+        ${vendor.packages.map((pkg, i) => `
+          <div class="package-card ${i === 1 ? 'featured' : ''}">
+            ${i === 1 ? '<div class="badge badge-rose" style="margin-bottom:10px">Most Popular</div>' : ''}
+            <div class="package-name">${pkg.name}</div>
+            <div class="package-price">${pkg.price}</div>
+            <div class="package-features">${pkg.features.split(',').map(f => `✓ ${f.trim()}`).join('<br>')}</div>
+            <button class="btn btn-primary btn-sm" style="margin-top:16px;width:100%;justify-content:center"
+                    onclick="bookNow('${vendor.id}')">Select</button>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="vendor-info-section">
+      <h3>Why Choose Us?</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <span style="font-size:24px">🏆</span>
+          <div>
+            <h4 style="font-family:var(--font-display);color:var(--wine);margin-bottom:4px">Award Winning</h4>
+            <p style="font-size:0.85rem;color:var(--muted)">Recognized for excellence in the wedding industry</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <span style="font-size:24px">⭐</span>
+          <div>
+            <h4 style="font-family:var(--font-display);color:var(--wine);margin-bottom:4px">Top Rated</h4>
+            <p style="font-size:0.85rem;color:var(--muted)">${vendor.rating}/5 from ${vendor.reviews}+ happy clients</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <span style="font-size:24px">🤝</span>
+          <div>
+            <h4 style="font-family:var(--font-display);color:var(--wine);margin-bottom:4px">Trusted</h4>
+            <p style="font-size:0.85rem;color:var(--muted)">Verified by WedWise with background checks</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vendor-info-section">
+      <h3>Customer Reviews</h3>
+      <div class="vendor-reviews-summary">
+        <div class="vendor-reviews-score">
+          <div class="vendor-reviews-score-num">${vendor.rating}</div>
+          <div style="color:var(--gold)">${renderStars(vendor.rating)}</div>
+          <div style="font-size:var(--text-xs);color:var(--muted)">${vendor.reviews} reviews</div>
+        </div>
+        <div class="vendor-reviews-bars">
+          ${[5,4,3,2,1].map(star => {
+            const pct = star === 5 ? 72 : star === 4 ? 20 : star === 3 ? 6 : star === 2 ? 1 : 1;
+            return `
+              <div class="vendor-reviews-bar-row">
+                <span>${star}★</span>
+                <div class="progress-track" style="flex:1">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+                <span style="font-size:var(--text-xs);color:var(--muted)">${pct}%</span>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="vendor-review-list">
+        ${getSampleReviews(vendor).map(r => `
+          <div class="vendor-review-card">
+            <div class="vendor-review-header">
+              <div class="testimonial-avatar">${r.avatar}</div>
+              <div>
+                <div style="font-weight:600;color:var(--primary)">${r.name}</div>
+                <div style="color:var(--gold);font-size:var(--text-sm)">${renderStars(r.rating)}</div>
+              </div>
+              <span style="margin-left:auto;font-size:var(--text-xs);color:var(--muted)">${r.date}</span>
+            </div>
+            <p style="font-size:var(--text-sm);color:var(--charcoal-light);line-height:1.7">${r.text}</p>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="vendor-info-section" id="relatedVendorsSection">
+      <h3>You Might Also Like</h3>
+      <div class="vendors-grid" id="relatedVendorsGrid"></div>
+    </div>`;
+
+  // Related vendors: same category, excluding this vendor, up to 3
+  const related = VENDORS
+    .filter(v => v.category === vendor.category && v.id !== vendor.id)
+    .slice(0, 3);
+
+  const relatedSection = document.getElementById('relatedVendorsSection');
+  const relatedGrid     = document.getElementById('relatedVendorsGrid');
+  if (related.length === 0) {
+    if (relatedSection) relatedSection.style.display = 'none';
+  } else {
+    relatedGrid.innerHTML = related.map(renderVendorCard).join('');
+    if (typeof initScrollReveal === 'function') {
+      requestAnimationFrame(initScrollReveal);
+    }
+  }
+}
+
+/* Sample review text generator — purely presentational, derived from
+   the vendor's existing rating/category so no new Firestore data or
+   schema change is required. */
+function getSampleReviews(vendor) {
+  const pool = [
+    { name: 'Priya & Rahul Sharma',  avatar: '💑', date: '2 weeks ago',  rating: 5,
+      text: `${vendor.name} exceeded our expectations. Professional, punctual, and exactly what we needed for our big day.` },
+    { name: 'Sneha & Vikram Joshi',  avatar: '🥂', date: '1 month ago',  rating: 5,
+      text: `Booking through WedWise was seamless and ${vendor.name} delivered a fantastic experience from start to finish.` },
+    { name: 'Ananya & Arjun Patel',  avatar: '💍', date: '2 months ago', rating: 4,
+      text: `Great service overall. A couple of minor delays, but the team was responsive and the final result was beautiful.` },
+  ];
+  return pool;
+}
+
+function changeMainImg(thumb, imagePath, emoji, idx) {
+  document.getElementById('mainGallery').innerHTML = renderMediaBox(imagePath, emoji, '', 120);
+  document.querySelectorAll('.vendor-gallery-thumb').forEach((t,i) => {
+    t.classList.toggle('active', i === idx);
+  });
+}
+
+function bookNow(vendorId) {
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      window.location.href = `booking.html?vendorId=${vendorId}`;
+    } else {
+      window.location.href = `login.html?redirect=${encodeURIComponent(location.href)}`;
+    }
+  });
+}
+
+function contactVendor() {
+  window.location.href = 'contact.html';
+}
+</script>
+</body>
+</html>

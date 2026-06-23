@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browse Vendors – WedWise Solution</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vendors.html" class="active">Vendors</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="calculator.html">Budget</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <div class="nav-user" style="display:none">
+        <div class="nav-avatar" id="navAvatar">U</div>
+        <span class="nav-user-name" id="navUserName"></span>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="vendors.html">Vendors</a><a href="gallery.html">Gallery</a>
+  <a href="calculator.html">Budget</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a>
+  <a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="section-label">Find the Perfect Match</div>
+    <h1>Browse Wedding Vendors</h1>
+    <p>Discover trusted vendors across all wedding categories in Madhya Pradesh</p>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<div class="vendors-page-content">
+  <div class="container">
+
+    <!-- Search & Sort Toolbar -->
+    <div class="vendors-toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="form-control" id="searchInput" placeholder="Search vendors by name or location..."/>
+      </div>
+      <select class="form-control" id="sortSelect" style="max-width:200px">
+        <option value="">Sort By</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="reviews">Most Reviewed</option>
+      </select>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-chips" id="filterChips">
+      <button class="chip active" data-cat="All">All Vendors</button>
+      <button class="chip" data-cat="Venues">🏛️ Venues</button>
+      <button class="chip" data-cat="Photographers">📸 Photographers</button>
+      <button class="chip" data-cat="Caterers">🍽️ Caterers</button>
+      <button class="chip" data-cat="Decorators">🌸 Decorators</button>
+      <button class="chip" data-cat="Makeup Artists">💄 Makeup Artists</button>
+      <button class="chip" data-cat="Hotels">🏨 Hotels</button>
+    </div>
+
+    <!-- Results Header -->
+    <div class="vendors-results-header">
+      <div class="vendors-count" id="vendorsCount">Showing 9 vendors</div>
+    </div>
+
+    <!-- Vendors Grid -->
+    <div class="vendors-page-grid" id="vendorsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="color:white"><div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise</div>
+        <p>India's trusted wedding planning platform.</p>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4>
+        <a href="index.html">Home</a><a href="vendors.html">Vendors</a>
+        <a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col"><h4>Categories</h4>
+        <a href="vendors.html?cat=Venues">Venues</a>
+        <a href="vendors.html?cat=Photographers">Photographers</a>
+        <a href="vendors.html?cat=Caterers">Caterers</a>
+      </div>
+      <div class="footer-col"><h4>Contact</h4>
+        <div class="footer-contact-item"><span>📞</span><span>+91 98765 43210</span></div>
+        <div class="footer-contact-item"><span>✉️</span><span>hello@wedwise.in</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 WedWise Solution. B.Tech Minor Project.</span>
+      <span>Made with ❤️ for Happy Couples</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script>
+let activeCategory = 'All';
+let searchQuery    = '';
+let sortMode       = '';
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNav();
+  initAuthListener();
+
+  // Read URL param for category
+  const params = new URLSearchParams(location.search);
+  const catParam = params.get('cat');
+  if (catParam) {
+    activeCategory = catParam;
+    document.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.cat === catParam);
+    });
+  }
+
+  renderVendors();
+
+  // Category filter chips
+  document.getElementById('filterChips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    activeCategory = chip.dataset.cat;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderVendors();
+  });
+
+  // Search
+  let searchTimer;
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderVendors();
+    }, 250);
+  });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', (e) => {
+    sortMode = e.target.value;
+    renderVendors();
+  });
+});
+
+function renderVendors() {
+  let list = [...VENDORS];
+
+  // Filter by category
+  if (activeCategory !== 'All') {
+    list = list.filter(v => v.category === activeCategory);
+  }
+
+  // Filter by search
+  if (searchQuery) {
+    list = list.filter(v =>
+      v.name.toLowerCase().includes(searchQuery) ||
+      v.location.toLowerCase().includes(searchQuery) ||
+      v.category.toLowerCase().includes(searchQuery) ||
+      (v.tags || []).some(t => t.toLowerCase().includes(searchQuery))
+    );
+  }
+
+  // Sort
+  if (sortMode === 'price-asc')  list.sort((a,b) => a.price - b.price);
+  if (sortMode === 'price-desc') list.sort((a,b) => b.price - a.price);
+  if (sortMode === 'rating')     list.sort((a,b) => b.rating - a.rating);
+  if (sortMode === 'reviews')    list.sort((a,b) => b.reviews - a.reviews);
+
+  const grid = document.getElementById('vendorsGrid');
+  const count = document.getElementById('vendorsCount');
+  count.textContent = `Showing ${list.length} vendor${list.length !== 1 ? 's' : ''}`;
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-icon">🔍</div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--wine);margin-bottom:8px">No vendors found</h3>
+        <p>Try a different search or category filter.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(renderVendorCard).join('');
+
+  // app.js's scroll-reveal observer runs once on page load, before
+  // this grid exists — re-run it after every render (filter/search/sort)
+  // so newly injected cards actually fade in instead of staying invisible.
+  if (typeof initScrollReveal === 'function') {
+    requestAnimationFrame(initScrollReveal);
+  }
+}
+</script>
+</body>
+</html>

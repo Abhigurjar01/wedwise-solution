@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wedding Gallery – WedWise Solution</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vendors.html">Vendors</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="calculator.html">Budget</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <div class="nav-user" style="display:none">
+        <div class="nav-avatar" id="navAvatar">U</div>
+        <span class="nav-user-name" id="navUserName"></span>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="vendors.html">Vendors</a><a href="gallery.html">Gallery</a>
+  <a href="calculator.html">Budget</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a>
+  <a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="section-label">Inspiration Gallery</div>
+    <h1>Wedding Photo Gallery</h1>
+    <p>Browse beautiful wedding moments captured by our partner photographers</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery-page">
+  <div class="container">
+
+    <!-- Category Filters -->
+    <div class="gallery-filters" id="galleryFilters">
+      <button class="chip active" data-filter="all">All Photos</button>
+      <button class="chip" data-filter="ceremony">Ceremony</button>
+      <button class="chip" data-filter="reception">Reception</button>
+      <button class="chip" data-filter="decoration">Decoration</button>
+      <button class="chip" data-filter="couple">Couple Shoots</button>
+      <button class="chip" data-filter="food">Food & Catering</button>
+      <button class="chip" data-filter="bridal">Bridal</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Injected by JS -->
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<section style="background:var(--champagne);padding:60px 0;text-align:center;margin-top:60px">
+  <div class="container">
+    <div class="section-label">Ready to Create Your Story?</div>
+    <h2 class="section-title">Find Your Perfect Photographer</h2>
+    <p style="color:var(--muted);margin-bottom:28px">Browse our verified photography vendors and book your wedding photographer today.</p>
+    <a href="vendors.html?cat=Photographers" class="btn btn-primary btn-lg">Browse Photographers</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo" style="color:white"><div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>WedWise</div><p>India's trusted wedding planning platform.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="vendors.html">Vendors</a><a href="gallery.html">Gallery</a></div>
+      <div class="footer-col"><h4>Categories</h4><a href="vendors.html?cat=Venues">Venues</a><a href="vendors.html?cat=Photographers">Photographers</a></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><span>📞</span><span>+91 91310 60960</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 WedWise Solution. B.Tech Minor Project.</span></div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <div class="lightbox-img" id="lightboxImg">
+      <span id="lightboxEmoji" style="font-size:120px">💍</span>
+    </div>
+    <div style="text-align:center;margin-top:16px;color:white">
+      <div id="lightboxCaption" style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:4px"></div>
+      <div id="lightboxCounter" style="font-size:0.82rem;opacity:0.7"></div>
+    </div>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Gallery data
+const galleryItems = [
+  { emoji:'💒', caption:'Grand Venue Setup',        filter:'ceremony',   size:'wide tall', image:'assets/images/gallery/g01.png' },
+  { emoji:'💍', caption:'Ring Exchange Moment',     filter:'ceremony',   size:'',          image:'assets/images/gallery/g02.png' },
+  { emoji:'🌸', caption:'Floral Stage Decoration',  filter:'decoration', size:'',          image:'assets/images/gallery/g03.png' },
+  { emoji:'👰', caption:'Bridal Portrait',          filter:'bridal',     size:'tall',      image:'assets/images/gallery/g04.png' },
+  { emoji:'🎊', caption:'Reception Hall',           filter:'reception',  size:'wide',      image:'assets/images/gallery/g05.png' },
+  { emoji:'🌹', caption:'Rose Petal Aisle',         filter:'decoration', size:'',          image:'assets/images/gallery/g06.png' },
+  { emoji:'💑', caption:'Couple First Dance',       filter:'couple',     size:'',          image:'assets/images/gallery/g07.png' },
+  { emoji:'🥂', caption:'Toast at Reception',       filter:'reception',  size:'',          image:'assets/images/gallery/g08.png' },
+  { emoji:'🍰', caption:'Wedding Cake Cutting',     filter:'food',       size:'',          image:'assets/images/gallery/09.png' },
+  { emoji:'🎆', caption:'Grand Fireworks Entry',    filter:'ceremony',   size:'wide',      image:'assets/images/gallery/g10.png' },
+  { emoji:'🌿', caption:'Garden Ceremony',          filter:'ceremony',   size:'',          image:'assets/images/gallery/g11.png' },
+  { emoji:'💄', caption:'Bridal Makeup Session',    filter:'bridal',     size:'',          image:'assets/images/gallery/g12.png' },
+  { emoji:'🍽️', caption:'Buffet Spread',            filter:'food',       size:'',          image:'assets/images/gallery/g13.png' },
+  { emoji:'🕯️', caption:'Candlelit Décor',         filter:'decoration', size:'tall',      image:'assets/images/gallery/g14.png' },
+  { emoji:'🌅', caption:'Sunset Couple Portrait',   filter:'couple',     size:'wide',      image:'assets/images/gallery/g15.png' },
+  { emoji:'👗', caption:'Lehenga Detail Shot',      filter:'bridal',     size:'',          image:'assets/images/gallery/g16.png' },
+  { emoji:'🎻', caption:'Live Band at Reception',   filter:'reception',  size:'',          image:'assets/images/gallery/g17.png' },
+  { emoji:'🥘', caption:'Live Food Counters',       filter:'food',       size:'',          image:'assets/images/gallery/g18.png' },
+  { emoji:'🌺', caption:'Mandap Floral Design',     filter:'decoration', size:'',          image:'assets/images/gallery/g19.png' },
+  { emoji:'😊', caption:'Candid Laughter Moment',   filter:'couple',     size:'',          image:'assets/images/gallery/g20.png' },
+];
+
+let currentFilter  = 'all';
+let filteredItems  = [...galleryItems];
+let currentLbIndex = 0;
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNav();
+  initAuthListener();
+  renderGallery();
+
+  // Filter chips
+  document.getElementById('galleryFilters').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    currentFilter = chip.dataset.filter;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderGallery();
+  });
+
+  // Lightbox controls
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', () => navigateLightbox(-1));
+  document.getElementById('lightboxNext').addEventListener('click', () => navigateLightbox(1));
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape')      closeLightbox();
+    if (e.key === 'ArrowLeft')   navigateLightbox(-1);
+    if (e.key === 'ArrowRight')  navigateLightbox(1);
+  });
+});
+
+function renderGallery() {
+  filteredItems = currentFilter === 'all'
+    ? [...galleryItems]
+    : galleryItems.filter(i => i.filter === currentFilter);
+
+  const grid = document.getElementById('galleryGrid');
+  if (filteredItems.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)">
+      <div style="font-size:48px;margin-bottom:12px">🖼️</div>
+      <p>No photos in this category yet.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filteredItems.map((item, idx) => `
+    <div class="gallery-item reveal-scale ${item.size}" onclick="openLightbox(${idx})"
+         style="background:${getGradient(item.filter)}; transition-delay:${(idx % 8) * 0.05}s">
+      ${renderMediaBox(item.image, item.emoji, item.caption, item.size.includes('tall') || item.size.includes('wide') ? 60 : 40)}
+      <div class="gallery-overlay">
+        <span>🔍</span>
+      </div>
+    </div>`).join('');
+
+  // app.js's scroll-reveal observer runs once on page load, before this
+  // grid exists — re-run it now so the freshly rendered tiles fade in too.
+  if (typeof initScrollReveal === 'function') {
+    requestAnimationFrame(initScrollReveal);
+  }
+}
+
+function getGradient(filter) {
+  const gradients = {
+    ceremony:   'linear-gradient(135deg, #f5e6d3, #e8b4b8)',
+    reception:  'linear-gradient(135deg, #e8d5b0, #c4849a)',
+    decoration: 'linear-gradient(135deg, #fce4ec, #f48fb1)',
+    couple:     'linear-gradient(135deg, #e8eaf6, #c5cae9)',
+    food:       'linear-gradient(135deg, #fff3e0, #ffcc80)',
+    bridal:     'linear-gradient(135deg, #fce4ec, #e8b4b8)',
+  };
+  return gradients[filter] || 'linear-gradient(135deg, var(--champagne), var(--blush))';
+}
+
+function openLightbox(index) {
+  currentLbIndex = index;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function navigateLightbox(dir) {
+  currentLbIndex = (currentLbIndex + dir + filteredItems.length) % filteredItems.length;
+  updateLightbox();
+}
+
+function updateLightbox() {
+  const item = filteredItems[currentLbIndex];
+  document.getElementById('lightboxImg').style.background = getGradient(item.filter);
+  document.getElementById('lightboxImg').innerHTML = renderMediaBox(item.image, item.emoji, item.caption, 120);
+  document.getElementById('lightboxCaption').textContent = item.caption;
+  document.getElementById('lightboxCounter').textContent =
+    `${currentLbIndex + 1} / ${filteredItems.length}`;
+}
+</script>
+</body>
+</html>

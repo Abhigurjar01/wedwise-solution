@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up – WedWise Solution</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>"/>
+</head>
+<body>
+
+<div class="auth-page">
+  <!-- Left Visual -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <span class="auth-visual-emoji">🌹</span>
+      <h2>Start Your Wedding Journey</h2>
+      <p>Create your free WedWise account and access India's best wedding vendors, budget tools, and booking management — all in one place.</p>
+      <div class="auth-visual-features">
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">🏛️</div>
+          <span>Browse 500+ verified vendors</span>
+        </div>
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">💰</div>
+          <span>Smart wedding budget planner</span>
+        </div>
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">📅</div>
+          <span>Instant online booking</span>
+        </div>
+        <div class="auth-vis-feat">
+          <div class="auth-vis-feat-icon">📊</div>
+          <span>Personal booking dashboard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Form -->
+  <div class="auth-form-side">
+    <div class="auth-form-box">
+      <a href="index.html" class="nav-logo" style="text-decoration:none;margin-bottom:32px;display:flex">
+        <div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>
+        WedWise
+      </a>
+      <h1 class="auth-form-title">Create Account</h1>
+      <p class="auth-form-sub">Join thousands of happy couples. It's free!</p>
+
+      <div id="alertBox"></div>
+
+      <form id="signupForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="firstName">First Name</label>
+            <input type="text" class="form-control" id="firstName" placeholder="Priya" autocomplete="given-name"/>
+            <div class="form-error" id="firstNameError">Please enter your first name.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lastName">Last Name</label>
+            <input type="text" class="form-control" id="lastName" placeholder="Sharma"/>
+            <div class="form-error" id="lastNameError">Please enter your last name.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" class="form-control" id="email" placeholder="you@example.com" autocomplete="email"/>
+          <div class="form-error" id="emailError">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone Number</label>
+          <input type="tel" class="form-control" id="phone" placeholder="98765 43210" autocomplete="tel"/>
+          <div class="form-error" id="phoneError">Please enter a valid 10-digit Indian phone number.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-toggle-wrap">
+            <input type="password" class="form-control" id="password" placeholder="Min. 6 characters" autocomplete="new-password"/>
+            <button type="button" class="pass-toggle" id="passToggle">👁️</button>
+          </div>
+          <div class="form-error" id="passwordError">Password must be at least 6 characters.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input type="password" class="form-control" id="confirmPassword" placeholder="Repeat your password"/>
+          <div class="form-error" id="confirmPasswordError">Passwords do not match.</div>
+        </div>
+
+        <div class="form-group" style="display:flex;align-items:flex-start;gap:10px">
+          <input type="checkbox" id="terms" style="margin-top:4px;accent-color:var(--wine);cursor:pointer"/>
+          <label for="terms" style="font-size:0.85rem;color:var(--muted);cursor:pointer">
+            I agree to WedWise's <a href="#" style="color:var(--wine)">Terms of Service</a> and <a href="#" style="color:var(--wine)">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="signupBtn">
+          Create My Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign in instead</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

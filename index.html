@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WedWise Solution – Wedding Planning & Vendor Booking</title>
+  <meta name="description" content="Plan your perfect wedding with WedWise. Browse vendors, book services, and manage your wedding budget all in one place."/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" type="image/png" href="assets/images/logo/favicon.png"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>"/>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>
+        WedWise
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="vendors.html">Vendors</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="calculator.html">Budget</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <div class="nav-user" style="display:none">
+        <div class="nav-avatar" id="navAvatar">U</div>
+        <span class="nav-user-name" id="navUserName"></span>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="vendors.html">Vendors</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="calculator.html">Budget Calculator</a>
+  <a href="contact.html">Contact</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="login.html">Login</a>
+  <a href="signup.html">Sign Up</a>
+</div>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Your Dream Wedding Awaits</div>
+        <h1 class="hero-title">
+          Plan Your<br>
+          Perfect <em>Wedding</em><br>
+          With Ease
+        </h1>
+        <p class="hero-desc">
+          WedWise connects you with India's finest wedding vendors — venues, photographers, caterers, decorators and more — all in one beautiful platform.
+        </p>
+        <div class="hero-actions">
+          <a href="vendors.html" class="btn btn-primary btn-lg">Explore Vendors</a>
+          <a href="calculator.html" class="btn btn-outline btn-lg">Plan Budget</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Vendors</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">2K+</div>
+            <div class="hero-stat-label">Happy Couples</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">15+</div>
+            <div class="hero-stat-label">Cities</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-frame">
+          <div class="hero-img-main">
+            <img src="assets/images/hero/hero-bride.png" alt="Bride on her wedding day"
+                 fetchpriority="high"
+                 onerror="this.outerHTML='<span class=&quot;hero-img-emoji&quot;>👰</span>'"/>
+          </div>
+          <div class="hero-float-card card-left">
+            <div class="float-card-icon">📸</div>
+            <div class="float-card-title">Photographers</div>
+            <div class="float-card-sub">150+ Available</div>
+          </div>
+          <div class="hero-float-card card-right">
+            <div class="float-card-icon">✅</div>
+            <div class="float-card-title">Booking Confirmed</div>
+            <div class="float-card-sub">Grand Palace · Feb 14</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SERVICES ====== -->
+<section class="section-pad" id="services">
+  <div class="container text-center">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Everything for Your Big Day</h2>
+    <p class="section-sub">Browse through our curated categories and find the perfect vendors for every aspect of your dream wedding.</p>
+    <div class="services-grid">
+      <a href="vendors.html?cat=Venues" class="service-card">
+        <div class="service-icon"><img src="assets/images/venues/v001.png" alt="Wedding venue" loading="lazy" onerror="this.outerHTML='🏛️'"/></div>
+        <div class="service-name">Venues</div>
+        <div class="service-desc">Banquet halls, gardens, hotels and heritage properties for your ceremony.</div>
+      </a>
+      <a href="vendors.html?cat=Photographers" class="service-card">
+        <div class="service-icon"><img src="assets/images/photographers/v002-1.png" alt="Wedding photographer" loading="lazy" onerror="this.outerHTML='📸'"/></div>
+        <div class="service-name">Photographers</div>
+        <div class="service-desc">Candid and traditional photographers to capture every precious moment.</div>
+      </a>
+      <a href="vendors.html?cat=Caterers" class="service-card">
+        <div class="service-icon"><img src="assets/images/caterers/v003-1.jpg" alt="Wedding catering" loading="lazy" onerror="this.outerHTML='🍽️'"/></div>
+        <div class="service-name">Caterers</div>
+        <div class="service-desc">Multi-cuisine catering for intimate gatherings to grand receptions.</div>
+      </a>
+      <a href="vendors.html?cat=Decorators" class="service-card">
+        <div class="service-icon"><img src="assets/images/decorators/v004-1.jpg" alt="Wedding decoration" loading="lazy" onerror="this.outerHTML='🌸'"/></div>
+        <div class="service-name">Decorators</div>
+        <div class="service-desc">Floral arrangements, thematic setups and elegant stage decoration.</div>
+      </a>
+      <a href="vendors.html?cat=Makeup Artists" class="service-card">
+        <div class="service-icon"><img src="assets/images/makeup/v005-1.png" alt="Bridal makeup" loading="lazy" onerror="this.outerHTML='💄'"/></div>
+        <div class="service-name">Makeup Artists</div>
+        <div class="service-desc">Bridal makeup experts to make you look stunning on your special day.</div>
+      </a>
+      <a href="vendors.html?cat=Hotels" class="service-card">
+        <div class="service-icon"><img src="assets/images/hotels/v006.png" alt="Wedding hotel" loading="lazy" onerror="this.outerHTML='🏨'"/></div>
+        <div class="service-name">Hotels</div>
+        <div class="service-desc">Luxury hotels and resorts for your wedding stay and honeymoon.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURED VENDORS ====== -->
+<section class="section-pad" style="background: var(--champagne);" id="vendors">
+  <div class="container text-center">
+    <div class="section-label">Hand-picked for You</div>
+    <h2 class="section-title">Featured Vendors</h2>
+    <p class="section-sub">Top-rated wedding vendors trusted by thousands of couples across Madhya Pradesh.</p>
+    <div class="vendors-grid" id="featuredVendors">
+      <!-- Injected by JS -->
+    </div>
+    <div style="margin-top: 40px">
+      <a href="vendors.html" class="btn btn-primary">View All Vendors</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ABOUT ====== -->
+<section class="section-pad about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div>
+          <div class="about-img tall">
+            <img src="assets/images/hero/about-venue.png" alt="Wedding venue decorated for a ceremony"
+                 loading="lazy"
+                 onerror="this.outerHTML='💒'"/>
+          </div>
+        </div>
+        <div>
+          <div class="about-img short">
+            <img src="assets/images/hero/about-flowers.png" alt="Wedding floral decoration"
+                 loading="lazy"
+                 onerror="this.outerHTML='🌹'"/>
+          </div>
+          <div class="about-img short offset">
+            <img src="assets/images/hero/about-celebration.png" alt="Couple celebrating with a toast"
+                 loading="lazy"
+                 onerror="this.outerHTML='🥂'"/>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">About WedWise</div>
+        <h2 class="section-title">We Make Wedding Planning Stress-Free</h2>
+        <p class="section-sub">WedWise was born from the belief that every couple deserves a seamless, joyful wedding planning experience — without the chaos.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">🔍</div>
+            <div class="about-feature-text">
+              <h4>Verified Vendors</h4>
+              <p>All vendors are background-checked, reviewed, and verified for quality.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">💰</div>
+            <div class="about-feature-text">
+              <h4>Budget Calculator</h4>
+              <p>Smart budget planner that allocates costs across all wedding categories.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">📅</div>
+            <div class="about-feature-text">
+              <h4>Easy Booking</h4>
+              <p>Book vendors instantly with secure online bookings and instant confirmation.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🎯</div>
+            <div class="about-feature-text">
+              <h4>All-in-One Dashboard</h4>
+              <p>Manage all your bookings, track status, and stay organized effortlessly.</p>
+            </div>
+          </div>
+        </div>
+        <a href="vendors.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WEDDING DETAILS & INSPIRATION (floral / accessories) ====== -->
+<section class="section-pad-sm" id="details-inspiration">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:32px">
+      <div class="section-label">Every Little Detail</div>
+      <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.4rem)">Floral & Wedding Details</h2>
+      <p class="section-sub">From delicate floral arrangements to the finishing touches — beautiful details make every wedding unforgettable.</p>
+    </div>
+    <div class="details-strip">
+      <div class="details-strip-item">
+        <img src="assets/images/floral/f01.png" alt="Wedding floral arrangement" loading="lazy"
+             onerror="this.parentElement.innerHTML='🌸'"/>
+      </div>
+      <div class="details-strip-item">
+        <img src="assets/images/floral/f02.png" alt="Bridal bouquet detail" loading="lazy"
+             onerror="this.parentElement.innerHTML='💐'"/>
+      </div>
+      <div class="details-strip-item">
+        <img src="assets/images/accessories/a01.png" alt="Wedding rings detail shot" loading="lazy"
+             onerror="this.parentElement.innerHTML='💍'"/>
+      </div>
+      <div class="details-strip-item">
+        <img src="assets/images/accessories/a02.png" alt="Wedding invitation card" loading="lazy"
+             onerror="this.parentElement.innerHTML='💌'"/>
+      </div>
+      <div class="details-strip-item">
+        <img src="assets/images/floral/f03.png" alt="Floral table centerpiece" loading="lazy"
+             onerror="this.parentElement.innerHTML='🌺'"/>
+      </div>
+      <div class="details-strip-item">
+        <img src="assets/images/floral/f04.png" alt="Floral wedding arch decoration" loading="lazy"
+             onerror="this.parentElement.innerHTML='🌹'"/>
+      </div>
+      <div class="details-strip-item">
+        <img src="assets/images/accessories/a03.png" alt="Bridal accessories and jewelry" loading="lazy"
+             onerror="this.parentElement.innerHTML='💎'"/>
+      </div>
+      <div class="details-strip-item">
+        <img src="assets/images/accessories/a04.png" alt="Wedding favor and gift detail" loading="lazy"
+             onerror="this.parentElement.innerHTML='🎁'"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATISTICS ====== -->
+<section class="section-pad stats-section" id="stats">
+  <div class="container">
+    <div class="stats-banner-grid">
+      <div class="stats-banner-item">
+        <div class="stats-banner-num" data-counter>500+</div>
+        <div class="stats-banner-label">Verified Vendors</div>
+      </div>
+      <div class="stats-banner-item">
+        <div class="stats-banner-num" data-counter>2000+</div>
+        <div class="stats-banner-label">Happy Couples</div>
+      </div>
+      <div class="stats-banner-item">
+        <div class="stats-banner-num" data-counter>15+</div>
+        <div class="stats-banner-label">Cities Covered</div>
+      </div>
+      <div class="stats-banner-item">
+        <div class="stats-banner-num" data-counter>4.8</div>
+        <div class="stats-banner-label">Average Rating</div>
+      </div>
+      <div class="stats-banner-item">
+        <div class="stats-banner-num" data-counter>100%</div>
+        <div class="stats-banner-label">Secure Bookings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PARTNERS ====== -->
+<section class="section-pad-sm" id="partners">
+  <div class="container text-center">
+    <div class="section-label">Trusted Partners</div>
+    <p class="section-sub" style="margin-bottom:32px">We work with India's most trusted wedding industry brands and platforms.</p>
+    <div class="partners-row">
+      <div class="partner-logo">WeddingWire</div>
+      <div class="partner-logo">The Knot</div>
+      <div class="partner-logo">Zola</div>
+      <div class="partner-logo">VenueBook</div>
+      <div class="partner-logo">EventPro</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="section-pad" id="testimonials">
+  <div class="container text-center">
+    <div class="section-label">Love Stories</div>
+    <h2 class="section-title">What Couples Say</h2>
+    <p class="section-sub">Thousands of couples have trusted WedWise to plan their perfect day.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">WedWise made our wedding planning so smooth. We found our venue, photographer, and caterer all in one place. The budget calculator was a lifesaver!</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">💑</div>
+          <div>
+            <div class="testimonial-name">Priya & Rahul Sharma</div>
+            <div class="testimonial-loc">Bhopal, MP · January 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">The vendor cards with pricing and reviews made decision-making easy. Booked our decorator and photographer within a week. Highly recommend!</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">🥂</div>
+          <div>
+            <div class="testimonial-name">Sneha & Vikram Joshi</div>
+            <div class="testimonial-loc">Indore, MP · March 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">Amazing platform! The dashboard helped us track all bookings in one place. The cancellation process was also very straightforward.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">💍</div>
+          <div>
+            <div class="testimonial-name">Ananya & Arjun Patel</div>
+            <div class="testimonial-loc">Jabalpur, MP · December 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FAQ ====== -->
+<section class="section-pad" style="background: var(--champagne);" id="faq">
+  <div class="container text-center">
+    <div class="section-label">Got Questions?</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Quick answers to the things couples ask us most.</p>
+    <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px;text-align:left" id="homeFaqList">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA BANNER ====== -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to Plan Your Dream Wedding? 💍</h2>
+    <p>Join thousands of couples who have used WedWise to plan their perfect day.</p>
+    <a href="signup.html" class="btn btn-gold btn-lg">Start Planning Free</a>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon"><img src="assets/images/logo/wedwise-logo.png" alt="WedWise logo" onerror="this.parentElement.innerHTML=String.fromCodePoint(0x1F48D)"/></div>
+          WedWise
+        </div>
+        <p>India's trusted wedding planning platform connecting couples with top vendors across Madhya Pradesh and beyond.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="vendors.html">Vendors</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="calculator.html">Budget Calculator</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="vendors.html?cat=Venues">Venues</a>
+        <a href="vendors.html?cat=Photographers">Photographers</a>
+        <a href="vendors.html?cat=Caterers">Caterers</a>
+        <a href="vendors.html?cat=Decorators">Decorators</a>
+        <a href="vendors.html?cat=Makeup Artists">Makeup Artists</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <span>📍</span>
+          <span>123 Wedding Lane, Bhopal, MP 462001</span>
+        </div>
+        <div class="footer-contact-item">
+          <span>📞</span>
+          <span>+91 98765 43210</span>
+        </div>
+        <div class="footer-contact-item">
+          <span>✉️</span>
+          <span>hello@wedwise.in</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 WedWise Solution. B.Tech Minor Project.</span>
+      <span>Made with ❤️ for Happy Couples</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initNav();
+    initAuthListener();
+    renderFeaturedVendors();
+    renderHomeFAQs();
+  });
+
+  function renderFeaturedVendors() {
+    const grid = document.getElementById('featuredVendors');
+    // Show first 6 vendors
+    grid.innerHTML = VENDORS.slice(0, 6).map(renderVendorCard).join('');
+
+    // app.js's scroll-reveal observer runs once on page load, before
+    // these cards exist — re-run it now so they actually fade in
+    // instead of staying invisible (the .reveal class starts at opacity:0).
+    if (typeof initScrollReveal === 'function') {
+      requestAnimationFrame(initScrollReveal);
+    }
+  }
+
+  // Homepage FAQ — named distinctly (homeFaqs/renderHomeFAQs/toggleHomeFaq)
+  // so it never collides with contact.html's own identically-purposed FAQ
+  // code, even though each page's inline script is independently scoped.
+  const homeFaqs = [
+    { q: 'How do I book a wedding vendor?',
+      a: 'Browse our vendor listings, open any vendor you like, and click "Book Now". You\'ll need a free account — fill in your event details and your booking is saved instantly.' },
+    { q: 'Is WedWise free to use?',
+      a: 'Yes! Browsing vendors, using the budget calculator, and making bookings is completely free for couples planning their wedding.' },
+    { q: 'Can I cancel a booking later?',
+      a: 'Absolutely. Open your Dashboard, find the booking, and click Cancel. Free cancellation is available within 48 hours of booking.' },
+    { q: 'Are the vendors on WedWise verified?',
+      a: 'Yes, every vendor listed goes through a verification process including document checks and quality reviews before appearing on the platform.' },
+  ];
+
+  function renderHomeFAQs() {
+    const list = document.getElementById('homeFaqList');
+    if (!list) return;
+    list.innerHTML = homeFaqs.map((faq, i) => `
+      <div class="faq-item" id="homeFaqItem${i}">
+        <button class="faq-question" onclick="toggleHomeFaq(${i})" aria-expanded="false">
+          <span>${faq.q}</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">${faq.a}</div>
+      </div>`).join('');
+  }
+
+  function toggleHomeFaq(i) {
+    const item = document.getElementById(`homeFaqItem${i}`);
+    if (!item) return;
+    const btn    = item.querySelector('.faq-question');
+    const isOpen = item.classList.contains('open');
+    item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  }
+</script>
+</body>
+</html>
