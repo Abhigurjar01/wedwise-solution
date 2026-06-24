@@ -148,8 +148,9 @@ let filteredItems  = [...galleryItems];
 let currentLbIndex = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNav();
-  initAuthListener();
+  // initNav()/initAuthListener() already run once via app.js's own
+  // DOMContentLoaded listener — a second call here double-binds the
+  // hamburger click handler, which cancels its own toggle.
   renderGallery();
 
   // Filter chips

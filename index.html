@@ -444,8 +444,9 @@
 <script src="js/app.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    initNav();
-    initAuthListener();
+    // initNav()/initAuthListener() are already called once by app.js's own
+    // DOMContentLoaded listener — calling them again here double-binds the
+    // hamburger click handler, which makes the toggle cancel itself out.
     renderFeaturedVendors();
     renderHomeFAQs();
   });

@@ -135,8 +135,9 @@ let searchQuery    = '';
 let sortMode       = '';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNav();
-  initAuthListener();
+  // initNav()/initAuthListener() already run once via app.js's own
+  // DOMContentLoaded listener — a second call here double-binds the
+  // hamburger click handler, which cancels its own toggle.
 
   // Read URL param for category
   const params = new URLSearchParams(location.search);

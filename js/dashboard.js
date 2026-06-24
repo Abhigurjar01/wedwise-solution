@@ -233,7 +233,7 @@ function renderBookingsTable() {
 
     return `
       <tr>
-        <td>
+        <td data-label="Vendor">
           <div style="display:flex;align-items:center;gap:10px">
             <span style="font-size:28px;line-height:1">${b.vendorEmoji || '💍'}</span>
             <div>
@@ -246,10 +246,10 @@ function renderBookingsTable() {
             </div>
           </div>
         </td>
-        <td>
+        <td data-label="Service">
           <div style="font-size:var(--text-sm)">${escapeHtml(b.serviceType || '—')}</div>
         </td>
-        <td>
+        <td data-label="Event Date">
           <div style="font-size:var(--text-sm);font-weight:500">${formatDate(b.bookingDate)}</div>
           <div style="font-size:var(--text-xs);margin-top:2px">
             ${isPast
@@ -260,13 +260,13 @@ function renderBookingsTable() {
             }
           </div>
         </td>
-        <td>
+        <td data-label="Guests">
           <span style="font-size:var(--text-sm);font-weight:500">
             👥 ${b.guestCount || '—'}
           </span>
         </td>
-        <td>${statusBadge}</td>
-        <td>
+        <td data-label="Status">${statusBadge}</td>
+        <td data-label="Actions">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <a href="vendor-details.html?id=${encodeURIComponent(b.vendorId || '')}"
                class="btn btn-light btn-xs"
